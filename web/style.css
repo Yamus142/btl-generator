@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f6f8;
+    margin: 0;
+    color: #1a1a1a;
+}
+header {
+    background: linear-gradient(135deg, #2c3e50, #4a6fa5);
+    color: white;
+    padding: 32px 24px;
+    text-align: center;
+}
+header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+header .sub { margin: 8px 0 0; opacity: 0.85; font-size: 14px; }
+
+main {
+    max-width: 880px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.card h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+.hint {
+    color: #6b7280;
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+input[type="file"], input[type="text"], textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fafafa;
+}
+textarea { resize: vertical; }
+input[type="file"] { padding: 6px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+.grid label {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    color: #374151;
+    gap: 4px;
+}
+
+button[type="submit"], .btn {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+button[type="submit"]:hover, .btn:hover { background: #1f2d3a; }
+button[type="submit"]:disabled { background: #9ca3af; cursor: not-allowed; }
+
+.filelist {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #4b5563;
+}
+.filelist .file {
+    padding: 4px 0;
+    border-bottom: 1px dashed #e5e7eb;
+}
+
+#events {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+}
+#events li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: space-between;
+}
+#events li.done .stage { color: #059669; }
+#events li.start .stage { color: #2563eb; }
+.stage { font-weight: 500; }
+.detail { color: #6b7280; font-size: 13px; }
+
+.hidden { display: none; }
+.error { border-left: 4px solid #dc2626; }
+.error h2 { color: #dc2626; }

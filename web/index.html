@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTL Generator — Sinh viên CNTT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>BTL Generator</h1>
+        <p class="sub">Bài giảng + Cấu trúc báo cáo + Đề bài → Bài tập lớn .docx đúng format</p>
+    </header>
+
+    <main>
+        <form id="form">
+            <section class="card">
+                <h2>1. Bài giảng</h2>
+                <p class="hint">PDF / DOCX / PPTX / TXT / ảnh. <strong>File .doc/.ppt cũ (Office 97-2003) cần Save As sang .docx/.pptx hoặc xuất PDF trước.</strong></p>
+                <input type="file" id="lectures" name="lectures" multiple
+                       accept=".pdf,.pptx,.docx,.txt,image/*" required>
+                <div id="lecturesList" class="filelist"></div>
+            </section>
+
+            <section class="card">
+                <h2>2. Template báo cáo (.docx)</h2>
+                <p class="hint">File mẫu trường yêu cầu — dùng để xác định heading, font, cấu trúc.</p>
+                <input type="file" id="template" name="template" accept=".docx">
+            </section>
+
+            <section class="card">
+                <h2>3. Đề bài</h2>
+                <p class="hint">Paste text hoặc upload file đề (PDF/DOCX).</p>
+                <textarea id="problemText" name="problemText" rows="6"
+                          placeholder="VD: Xây dựng chương trình quản lý sinh viên bằng Java OOP. Cho phép thêm/sửa/xoá/tìm kiếm theo tên, MSSV. Lưu vào file..."></textarea>
+                <input type="file" id="problemFile" name="problem" accept=".pdf,.docx,.txt">
+            </section>
+
+            <section class="card">
+                <h2>4. Thông tin sinh viên (xuất hiện trên trang bìa)</h2>
+                <div class="grid">
+                    <label>Họ tên<input type="text" name="meta.studentName"></label>
+                    <label>MSSV<input type="text" name="meta.studentId"></label>
+                    <label>Lớp<input type="text" name="meta.className"></label>
+                    <label>Môn<input type="text" name="meta.subject" placeholder="Lập trình hướng đối tượng"></label>
+                    <label>Giảng viên<input type="text" name="meta.instructor"></label>
+                    <label>Trường<input type="text" name="meta.school"></label>
+                </div>
+            </section>
+
+            <button type="submit" id="submitBtn">Tạo bài tập lớn</button>
+        </form>
+
+        <section id="progress" class="card hidden">
+            <h2>Tiến độ</h2>
+            <ul id="events"></ul>
+        </section>
+
+        <section id="result" class="card hidden">
+            <h2>Hoàn thành</h2>
+            <p id="resultSummary"></p>
+            <a id="downloadLink" class="btn" download>Tải về .docx</a>
+        </section>
+
+        <section id="error" class="card hidden error">
+            <h2>Lỗi</h2>
+            <p id="errorMsg"></p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

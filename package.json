@@ -1,0 +1,23 @@
+{
+  "name": "btl-generator",
+  "version": "0.1.0",
+  "description": "Sinh viên đưa bài giảng + cấu trúc báo cáo + đề bài → bài tập lớn .docx đúng format",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^8.3.0",
+    "@fastify/static": "^7.0.4",
+    "@google/genai": "^1.0.0",
+    "docx": "^8.5.0",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "mammoth": "^1.8.0",
+    "officeparser": "^6.1.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
